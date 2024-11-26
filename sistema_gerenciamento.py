@@ -1,25 +1,25 @@
-# CRIAR AS LISTAS
+# CRIAR LISTAS
 estudantes = []
 disciplinas = []
 professores = []
 turmas = []
 matriculas = []
 
-# CRIAR MENU
+
+# MENU PRINCIPAL
 def mostrar_menu():
-    while True:  # LOOP DO MENU
+    while True:
         try:
-            print("Bem vindo ao Sistema de Gerenciamento Acadêmico da PUC") #IMPRIME MENSAGEM MENU E OPÇÕES
-            print("\nMenu:")
+            print("\nBem-vindo ao Sistema de Gerenciamento Acadêmico da PUC")
             print("1. Estudante")
             print("2. Disciplina")
             print("3. Professor")
             print("4. Turma")
-            print("5. Matrícular")
+            print("5. Matrícula")
             print("6. Sair")
-            opcao = input("Selecione uma opção para o cadastro: ") #CRIA VARIAVEL ATRAVÉS DO INSERIDO
+            opcao = input("Selecione uma opção para o cadastro: ").strip()
 
-            if opcao == "1": #condicionais
+            if opcao == "1":
                 menu_estudantes()
             elif opcao == "2":
                 menu_disciplina()
@@ -30,271 +30,207 @@ def mostrar_menu():
             elif opcao == "5":
                 menu_matricula()
             elif opcao == "6":
-                print("Encerrando sistema")
+                print("Encerrando sistema...")
                 break
             else:
                 print("A opção selecionada é inválida. Tente novamente.")
+        except Exception as e:
+            print(f"Erro: {e}")
 
+
+# FUNÇÕES DE MENU ESPECÍFICO
 def menu_estudantes():
     while True:
-        print("Sistema de Gerenciamento Acadêmico da PUC")
-        print("\nVocê selecionou a opção: Estudante.")
+        print("\nMenu - Estudante")
         print("a. Incluir")
         print("b. Listar")
         print("c. Excluir")
         print("d. Alterar")
-        print("e. Retornar para o Menu Principal")
+        print("e. Retornar ao Menu Principal")
+        opcao = input("Escolha a ação desejada: ").strip().lower()
 
-        opcao2 = input("Escolha a ação desejada: ")
-
-        if opcao2 == "a":
-            incluir_estudante()
-        elif opcao2 == "b":
-            listar_estudantes()
-        elif opcao2 == "c":
-            incluir_estudante()
-        elif opcao2 == "d":
-            incluir_estudante()
-        elif opcao2 == "e":
+        if opcao == "a":
+            incluir_item(estudantes, "estudante")
+        elif opcao == "b":
+            listar_itens(estudantes, "Estudantes")
+        elif opcao == "c":
+            excluir_item(estudantes, "estudante")
+        elif opcao == "d":
+            alterar_item(estudantes, "estudante")
+        elif opcao == "e":
             break
         else:
             print("Opção inválida. Tente novamente.")
+
 
 def menu_disciplina():
     while True:
-        print("Sistema de Gerenciamento Acadêmico da PUC")
-        print("\nVocê selecionou: Disciplina.")
+        print("\nMenu - Disciplina")
         print("a. Incluir")
         print("b. Listar")
         print("c. Excluir")
         print("d. Alterar")
-        print("e. Retornar para o Menu Principal")
+        print("e. Retornar ao Menu Principal")
+        opcao = input("Escolha a ação desejada: ").strip().lower()
 
-        opcao3 = input("Escolha a ação desejada: ")
-
-        if opcao3 == "a":
-            incluir_estudante()
-        elif opcao3 == "b":
-            listar_estudantes()
-        elif opcao3 == "c":
-            incluir_estudante()
-        elif opcao3 == "d":
-            incluir_estudante()
-        elif opcao3 == "e":
+        if opcao == "a":
+            incluir_item(disciplinas, "disciplina")
+        elif opcao == "b":
+            listar_itens(disciplinas, "Disciplinas")
+        elif opcao == "c":
+            excluir_item(disciplinas, "disciplina")
+        elif opcao == "d":
+            alterar_item(disciplinas, "disciplina")
+        elif opcao == "e":
             break
         else:
             print("Opção inválida. Tente novamente.")
+
 
 def menu_professor():
     while True:
-        print("Sistema de Gerenciamento Acadêmico da PUC")
-        print("\nVocê selecionou: Professor.")
+        print("\nMenu - Professor")
         print("a. Incluir")
         print("b. Listar")
         print("c. Excluir")
         print("d. Alterar")
-        print("e. Retornar para o Menu Principal")
+        print("e. Retornar ao Menu Principal")
+        opcao = input("Escolha a ação desejada: ").strip().lower()
 
-        opcao4 = input("Escolha a ação desejada: ")
-
-        if opcao4 == "a":
-            incluir_estudante()
-        elif opcao4 == "b":
-            listar_estudantes()
-        elif opcao4 == "c":
-            excluir_estudante()
-        elif opcao4 == "d":
-            alterar_estudante()
-        elif opcao4 == "e":
+        if opcao == "a":
+            incluir_item(professores, "professor")
+        elif opcao == "b":
+            listar_itens(professores, "Professores")
+        elif opcao == "c":
+            excluir_item(professores, "professor")
+        elif opcao == "d":
+            alterar_item(professores, "professor")
+        elif opcao == "e":
             break
         else:
             print("Opção inválida. Tente novamente.")
+
 
 def menu_turma():
     while True:
-        print("Sistema de Gerenciamento Acadêmico da PUC")
-        print("\nVocê selecionou: Turma.")
+        print("\nMenu - Turma")
         print("a. Incluir")
         print("b. Listar")
         print("c. Excluir")
         print("d. Alterar")
-        print("e. Retornar para o Menu Principal")
+        print("e. Retornar ao Menu Principal")
+        opcao = input("Escolha a ação desejada: ").strip().lower()
 
-        opcao5 = input("Escolha a ação desejada: ")
-
-        if opcao5 == "a":
-            incluir_turmas()
-        elif opcao5 == "b":
-            listar_turmas()
-        elif opcao5 == "c":
-            excluir_turmas()
-        elif opcao5 == "d":
-            alterar_turmas()
-        elif opcao5 == "e":
+        if opcao == "a":
+            incluir_item(turmas, "turma")
+        elif opcao == "b":
+            listar_itens(turmas, "Turmas")
+        elif opcao == "c":
+            excluir_item(turmas, "turma")
+        elif opcao == "d":
+            alterar_item(turmas, "turma")
+        elif opcao == "e":
             break
         else:
             print("Opção inválida. Tente novamente.")
+
 
 def menu_matricula():
     while True:
-        print("Sistema de Gerenciamento Acadêmico da PUC")
-        print("\nVocê selecionou: Matrícula.")
+        print("\nMenu - Matrícula")
         print("a. Incluir")
         print("b. Listar")
         print("c. Excluir")
         print("d. Alterar")
-        print("e. Retornar para o Menu Principal")
+        print("e. Retornar ao Menu Principal")
+        opcao = input("Escolha a ação desejada: ").strip().lower()
 
-        opcao7 = input("Escolha a ação desejada: ")
-
-        if opcao7 == "a":
+        if opcao == "a":
             incluir_matricula()
-        elif opcao7 == "b":
-            listar_matriculas()
-        elif opcao7 == "c":
-            excluir_matricula()
-        elif opcao7 == "d":
-            alterar_matricula()
-        elif opcao7 == "e":
+        elif opcao == "b":
+            listar_itens(matriculas, "Matrículas")
+        elif opcao == "c":
+            excluir_item(matriculas, "matrícula")
+        elif opcao == "d":
+            alterar_item(matriculas, "matrícula")
+        elif opcao == "e":
             break
         else:
             print("Opção inválida. Tente novamente.")
 
-#PARA CADA UMA DAS OPÇÕES IMPRIME AS FUNCIONALIDADES
 
-def incluir_estudante():
+# FUNÇÕES AUXILIARES
+def incluir_item(lista, nome):
     while True:
-        nome = input("Digite o nome do estudante: ")
-        estudantes.append(nome)
-        print(f"Estudante '{nome}' incluído com sucesso.")
+        item = input(f"Digite o nome do {nome}: ").strip()
+        lista.append(item)
+        print(f"{nome.capitalize()} '{item}' incluído com sucesso.")
+        
+        while True:  # Loop para validar a entrada
+            continuar = input(f"Deseja incluir outro {nome}? (S/N): ").strip().upper()
+            if continuar in ("S", "N"):
+                break  # Sai do loop se a entrada for válida
+            else:
+                print("Opção inválida. Digite 'S' para sim ou 'N' para não.")
 
-        continuar = input("Deseja incluir outro estudante? (S/N): ")
-        while continuar.upper() not in ("S", "N"):
-            print("Opção inválida. Digite 'S' ou 'N'.")
-            continuar = input("Deseja incluir outro estudante? (S/N): ")
-
-        if continuar.upper() == "N":
+        if continuar == "N":
             break
 
-def listar_estudantes():
-    if estudantes:
-        print("\nLista de Estudantes:")
-        for estudante in estudantes:
-            print(f"- {estudante}")
+def listar_itens(lista, nome_plural):
+    if lista:
+        print(f"\nLista de {nome_plural}:")
+        for item in lista:
+            print(f"- {item}")
     else:
-        print("Não há estudantes cadastrados.")
-
-def excluir_estudante():
-    print("Opção indisponivel no momento")
-def alterar_estudante():
-    print("Opção indisponivel no momento")
+        print(f"Não há {nome_plural.lower()} cadastrados.")
 
 
-def incluir_disciplina():
-    while True:
-        nome = input("Digite o nome do estudante: ")
-        estudantes.append(nome)
-        print(f"Estudante '{nome}' incluído com sucesso.")
-
-        continuar = input("Deseja incluir outro estudante? (S/N): ")
-        while continuar.upper() not in ("S", "N"):
-            print("Opção inválida. Digite 'S' ou 'N'.")
-            continuar = input("Deseja incluir outro estudante? (S/N): ")
-
-        if continuar.upper() == "N":
-            break
-
-def listar_disciplina():
-    if diciplina:
-        print("\nLista de Disciplinas:")
-        for Disciplina in disciplina:
-            print(f"- {disciplina}")
+def excluir_item(lista, nome):
+    if lista:
+        listar_itens(lista, f"{nome}s")
+        item = input(f"Digite o nome do {nome} a ser excluído: ").strip()
+        if item in lista:
+            lista.remove(item)
+            print(f"{nome.capitalize()} '{item}' excluído com sucesso.")
+        else:
+            print(f"{nome.capitalize()} '{item}' não encontrado.")
     else:
-        print("Não há disciplinas cadastradas.")
+        print(f"Não há {nome}s cadastrados para excluir.")
 
-def excluir_disciplina():
-    print("Opção indisponivel no momento")
-def alterar_disciplina():
-    print("Opção indisponivel no momento")
 
-def incluir_professor():
-    while True:
-        nome = input("Digite o nome do professor: ")
-        professores.append(nome)
-        print(f"Professor '{nome}' incluído com sucesso.")
-
-        continuar = input("Deseja incluir outro professor? (S/N): ")
-        while continuar.upper() not in ("S", "N"):
-            print("Opção inválida. Digite 'S' ou 'N'.")
-            continuar = input("Deseja incluir outro professor? (S/N): ")
-
-        if continuar.upper() == "N":
-            break
-
-def listar_professor():
-    if professores:
-        print("\nLista de Professorews:")
-        for professores in professores:
-            print(f"- {professores}")
+def alterar_item(lista, nome):
+    if lista:
+        listar_itens(lista, f"{nome}s")
+        item_antigo = input(f"Digite o nome do {nome} a ser alterado: ").strip()
+        if item_antigo in lista:
+            item_novo = input(f"Digite o novo nome do {nome}: ").strip()
+            lista[lista.index(item_antigo)] = item_novo
+            print(f"{nome.capitalize()} '{item_antigo}' alterado para '{item_novo}'.")
+        else:
+            print(f"{nome.capitalize()} '{item_antigo}' não encontrado.")
     else:
-        print("Não há professores cadastrados.")
+        print(f"Não há {nome}s cadastrados para alterar.")
 
-def excluir_professor():
-    print("Opção indisponivel no momento")
-def alterar_professor():
-    print("Opção indisponivel no momento")
-
-
-def incluir_turmas():
-    while True:
-        nome = input("Digite o nome do estudante: ")
-        estudantes.append(nome)
-        print(f"Estudante '{nome}' incluído com sucesso.")
-
-        continuar = input("Deseja incluir outro estudante? (S/N): ")
-        while continuar.upper() not in ("S", "N"):
-            print("Opção inválida. Digite 'S' ou 'N'.")
-            continuar = input("Deseja incluir outro estudante? (S/N): ")
-
-        if continuar.upper() == "N":
-            break
-
-def listar_turmas():
-    if turmas:
-        print("\nLista de Turmas:")
-        for turmas in turmas:
-            print(f"- {turmas}")
-    else:
-        print("Não há turmas cadastradas.")
-
-def excluir_turmas():
-    print("Opção indisponivel no momento")
-def alterar_turmas():
-    print("Opção indisponivel no momento")
 
 def incluir_matricula():
     while True:
-        nome = input("Digite o nome do estudante: ")
-        estudantes.append(nome)
-        print(f"Estudante '{nome}' incluído com sucesso.")
+        print("\nPara realizar a matrícula, escolha:")
+        listar_itens(estudantes, "Estudantes")
+        estudante = input("Digite o nome do estudante: ").strip()
 
-        continuar = input("Deseja incluir outro estudante? (S/N): ")
-        while continuar.upper() not in ("S", "N"):
-            print("Opção inválida. Digite 'S' ou 'N'.")
-            continuar = input("Deseja incluir outro estudante? (S/N): ")
+        listar_itens(turmas, "Turmas")
+        turma = input("Digite o nome da turma: ").strip()
 
-        if continuar.upper() == "N":
+        if estudante in estudantes and turma in turmas:
+            matriculas.append({"Estudante": estudante, "Turma": turma})
+            print(f"Matrícula realizada: {estudante} na turma {turma}.")
+        else:
+            print("Estudante ou turma não encontrados. Verifique os cadastros.")
+
+        continuar = input("Deseja realizar outra matrícula? (S/N): ").strip().upper()
+        if continuar == "N":
             break
 
-def listar_matriculas():
-    if matriculas:
-        print("\nLista de matriculas:")
-        for matriculas in matriculas:
-            print(f"- {matriculas}")
-    else:
-        print("Não há matriculas cadastradas.")
 
-def excluir_matricula():
-    print("Opção indisponivel no momento")
-def alterar_matricula():
-    print("Opção indisponivel no momento")
+# INICIALIZA O PROGRAMA
+mostrar_menu()

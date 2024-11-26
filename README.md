@@ -11,3 +11,7 @@ python sistema_gerenciamento.py
 ## Atividade Somativa 1
 
 Primeira versão: menu principal e submenus para cada cadastro, com funções separadas para incluir, listar e excluir em cada entidade.
+
+## Atividade Somativa 2
+
+Refatoração: as operações repetidas viraram funções genéricas reaproveitadas por todos os cadastros (de 26 para 11 funções), com mais validação de entrada.
